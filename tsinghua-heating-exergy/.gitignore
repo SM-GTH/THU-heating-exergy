@@ -1,0 +1,15 @@
+# secrets
+firmware/esp32_node/include/secrets.h
+.env
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+# platformio
+firmware/esp32_node/.pio/
+# synthetic / generated outputs are rebuilt by run_all.py
+data/processed/*
+!data/processed/.gitkeep
+# OS
+.DS_Store

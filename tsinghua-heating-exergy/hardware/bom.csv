@@ -1,0 +1,9 @@
+item,qty,purpose,approx_CNY,status
+ESP32 DevKitC (or ESP32-C3),3,sensor nodes,75,to order
+DS18B20 waterproof probe (1 m cable),8,radiator supply/return + room + outdoor,50,to order
+SHT31 or BME280 breakout,2,room T/RH cross-check,30,to order
+Reed switch + magnet,2,window open/closed,10,to order
+4.7 kOhm resistors + jumper wires + breadboard,1 set,OneWire pull-up and wiring,20,to order
+Thermal paste + aluminium tape + pipe insulation foam,1 set,probe contact on pipe and insulation from room air,25,to order
+microSD module + card,1,backup logging (optional),25,optional
+USB chargers or power banks,3,power,0-60,have?

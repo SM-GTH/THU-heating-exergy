@@ -1,0 +1,2 @@
+sensor_id,reading_ice_bath_C,reading_warm_bath_C,reference_warm_C,offset_K,date,notes
+TODO-28FF0000000001,,,,,,ice bath = crushed ice + a little water stirred 10 min (0.0 C); warm bath reference = a kitchen/lab thermometer
