@@ -7,7 +7,7 @@ subtitle: "An exergy audit of Tsinghua University's heating with an ESP32 sensor
 
 - Prof. Lu has **approved** the project. Nothing had been built yet, so the dates are reset from today.
 - All modelling that does not need sensors is **done and runs** (this repository). Sensors are the only missing piece.
-- The 13 Dec date was our own target, not a course rule. **Ask the TA for the real bonus deadline this week.** Ten days of sensor data cannot be ready by 13 Dec if the parts are ordered today, so the plan below aims for **20 Dec**, before final-exam revision takes over.
+- Ten days of sensor data cannot be ready by 13 Dec if the parts are ordered today, so the plan below aims for **20 Dec**, before final-exam revision takes over.
 - Method change found by testing on synthetic data: method 3 (dynamic UA fit) is now an **output-error fit on 5-min data**. Plain regression on dT/dt under-estimated C and the window flow.
 - Found by testing: UA from methods 2 and 3 scales almost 1:1 with the assumed radiator rating Q_n. Read the radiator label carefully, and keep method 1 (envelope) as the independent check.
 
@@ -15,7 +15,7 @@ subtitle: "An exergy audit of Tsinghua University's heating with an ESP32 sensor
 
 | When | Tasks | Done when |
 |---|---|---|
-| **Thu 3 Dec (today)** | Order the parts (Taobao/JD, next-day delivery in Beijing). Create the GitHub repo and push this scaffold. Ask the TA for the bonus deadline. Send the heating-section email (or ask Prof. Lu to forward it). | Parts ordered; repo public; first commit |
+| **Thu 3 Dec (today)** | Order the parts (Taobao/JD, next-day delivery in Beijing), plus 2 extra DS18B20 for wall and window surface temperatures. Create the GitHub repo and push this scaffold. | Parts ordered; repo public; first commit |
 | **Fri 4 – Sun 6 Dec** (no sensors needed) | Measure Room A (floor, walls, window, radiator label) → `hardware/room.json`. Fetch the weather (`python -m heatex.weather`). Run `run_all.py`. Read and understand scripts 01–05; edit constants with your own sources. Film the chimneys, radiator and the synthetic test. | Envelope UA done; real degree-hours; first figures |
 | **Sun 6 – Mon 7 Dec** (parts arrive) | Flash the nodes; ice-bath calibration; install; check 24 h of data. | Clean data flowing into `data/raw/` |
 | **8 – 16 Dec** | Logging runs by itself (≥ 10 days). Each evening: `run_all.py` + `ai/daily_agent.py` (2 minutes). Fill the validation table. Write the report Methods section. | ≥ 10 days data; validation table has ≥ 5 rows incl. one AI error |
@@ -136,31 +136,11 @@ See `hardware/bom.csv` (about ¥200–300). Installation:
 4. Discussion (1/2 page): uncertainty, one room vs campus, grid assumption, Q_n sensitivity, what the AI got right and wrong
 5. Conclusions and recommendations (1/4 page) + references + AI statement + GitHub link
 
-# Email to the heating section (修缮管理中心供暖科)
-
-> 尊敬的修缮管理中心供暖科老师：
->
-> 您好！我是化学工程系本科生（化43班）。我在《化工热力学》课程中（任课教师：卢滇楠老师）开展一个关于清华校园供暖系统能量与㶲（exergy）效率的课程研究项目。
->
-> 如方便，想请教并申请以下汇总数据（仅用于课程学习，不涉及任何个人信息，结果可与贵科分享）：
-> 1. 本供暖季或上一供暖季的天然气总耗量（或月度数据）；
-> 2. 一次网与二次网的典型供回水温度和流量；
-> 3. 锅炉的额定效率或实测效率。
->
-> 如有任何数据不便提供，完全理解。非常感谢您和各位老师为清华供暖付出的辛勤工作！
->
-> 此致
-> 敬礼
->
-> 赛默 · 化学工程系 · 2024080073 · [邮箱]
-
-Tip: a request forwarded by Prof. Lu or the TA is more likely to be answered. If data arrive, put them in `heatex/constants.py` with the source.
-
 # Risks and safety
 
 | Risk | Mitigation |
 |---|---|
-| No data from the heating section | Project works without it (public data + own measurements) |
+| No official campus data | Project uses public data + own measurements |
 | Campus Wi-Fi blocks the ESP32 | Phone hotspot + laptop logger; serial output as a backup |
 | Probe contact errors on pipes | Paste, insulation, ice-bath calibration, report ±1–2 K |
 | Wrong radiator rating | Read the label; show the Q_n sensitivity; cross-check with method 1 |
@@ -170,8 +150,8 @@ Tip: a request forwarded by Prof. Lu or the TA is more likely to be answered. If
 
 # Checklist
 
-- [ ] Parts ordered; repo pushed; real deadline confirmed with TA
-- [ ] Heating-section email sent
+- [x] Repo pushed (tag v0.1-model)
+- [ ] Parts ordered
 - [ ] Room A measured → `room.json`; weather fetched; `run_all.py` runs
 - [ ] Probes calibrated; nodes installed; ≥ 10 days of data
 - [ ] UA from three methods, with an agreement check
